@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudHost Pro - Premium Web Hosting Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #0ea5e9;
+            --light: #f0f9ff;
+            --dark: #0f172a;
+            --success: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #ffffff;
+            scroll-behavior: smooth;
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: var(--dark);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline-primary {
+            border-color: var(--primary);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,100 0,100" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .hero h1 {
+            font-weight: 800;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .pricing-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .pricing-card.featured {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+        
+        .pricing-card.featured::before {
+            content: "Most Popular";
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .pricing-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+        
+        .pricing-features {
+            padding: 30px 20px;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pricing-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .feature-icon i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .stats {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 70px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .about {
+            background-color: var(--light);
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta {
+            background: linear-gradient(135deg, var(--accent) 0%, #0284c7 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .cta h2 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .contact-form .form-control {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-heading::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .testimonial-card {
+            position: relative;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 20px 15px;
+        }
+        
+        .testimonial-card::before {
+            content: """;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(37, 99, 235, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .client-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .domain-search {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            padding: 40px;
+            color: white;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .domain-search input {
+            border-radius: 30px 0 0 30px;
+            border: none;
+            padding: 15px 20px;
+            height: 60px;
+        }
+        
+        .domain-search button {
+            border-radius: 0 30px 30px 0;
+            height: 60px;
+            font-weight: 600;
+            padding: 0 30px;
+        }
+        
+        .tld-badge {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 5px 15px;
+            margin: 0 5px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            cursor: pointer;
+            padding: 15px 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 0 0 8px 8px;
+            display: none;
+        }
+        
+        .faq-answer.show {
+            display: block;
+        }
+        
+        /* Section spacing for fixed navbar */
+        #home { padding-top: 80px; }
+        
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+        
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        @media (max-width: 991px) {
+            .hero { padding: 200px 0 100px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-cloud me-2"></i>CloudHost Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#hosting">Hosting</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#domains">Domains</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="#contact" class="btn btn-primary">Client Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+                    <h1>Premium Web Hosting Solutions</h1>
+                    <p class="lead">Blazing-fast SSD servers, 99.9% uptime guarantee, and 24/7 expert support. Everything you need to grow your online presence.</p>
+                    <div class="mt-4">
+                        <a href="#pricing" class="btn btn-light btn-lg me-3">View Plans</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg">Contact Sales</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <div class="bg-white rounded-3 p-4 shadow-lg" style="transform: rotate(3deg);">
+                            <div class="bg-light rounded-2 p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="feature-icon">
+                                        <i class="bi bi-lightning"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">Ultra-Fast SSD Storage</h5>
+                                        <p class="text-muted mb-0">10x faster loading times</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="feature-icon">
+                                        <i class="bi bi-shield-check"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">Free SSL Certificates</h5>
+                                        <p class="text-muted mb-0">Secure your site with HTTPS</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="feature-icon">
+                                        <i class="bi bi-headset"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">24/7 Expert Support</h5>
+                                        <p class="text-muted mb-0">Always there when you need us</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain Search -->
+    <section id="domains" class="section pb-0">
+        <div class="container">
+            <div class="domain-search">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="mb-4">Find Your Perfect Domain Name</h2>
+                        <div class="input-group mb-4">
+                            <input type="text" class="form-control" placeholder="Search for a domain...">
+                            <select class="form-select">
+                                <option>.com</option>
+                                <option>.net</option>
+                                <option>.org</option>
+                                <option>.io</option>
+                                <option>.co</option>
+                            </select>
+                            <button class="btn btn-primary" type="button">Search</button>
+                        </div>
+                        <div>
+                            <span class="tld-badge">.com $12.99/yr</span>
+                            <span class="tld-badge">.net $9.99/yr</span>
+                            <span class="tld-badge">.org $10.99/yr</span>
+                            <span class="tld-badge">.io $25.99/yr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6 mb-4 mb-md-0">
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-text">Active Websites</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4 mb-md-0">
+                    <div class="stat-item">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-text">Uptime Guarantee</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number">12K+</div>
+                        <div class="stat-text">Daily Backups</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-text">Expert Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hosting Plans Section -->
+    <section id="hosting" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hosting Solutions</h2>
+                <p class="text-muted mt-3">Choose the perfect hosting plan for your project</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card pricing-card text-center h-100">
+                        <div class="pricing-header">
+                            <h3 class="mb-3">Starter</h3>
+                            <div class="price mb-4">
+                                <span class="fs-1 fw-bold">$4.99</span>
+                                <span>/month</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul class="list-unstyled text-start">
+                                <li><i class="bi bi-check-circle-fill"></i> 1 Website</li>
+                                <li><i class="bi bi-check-circle-fill"></i> 10 GB SSD Storage</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Free SSL Certificate</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Unlimited Bandwidth</li>
+                                <li><i class="bi bi-check-circle-fill"></i> WordPress Install</li>
+                                <li class="opacity-50"><i class="bi bi-x-circle"></i> Daily Backups</li>
+                                <li class="opacity-50"><i class="bi bi-x-circle"></i> Free Domain</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-primary w-100 mt-3">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card pricing-card featured text-center h-100">
+                        <div class="pricing-header">
+                            <h3 class="mb-3">Business</h3>
+                            <div class="price mb-4">
+                                <span class="fs-1 fw-bold">$9.99</span>
+                                <span>/month</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul class="list-unstyled text-start">
+                                <li><i class="bi bi-check-circle-fill"></i> 5 Websites</li>
+                                <li><i class="bi bi-check-circle-fill"></i> 50 GB SSD Storage</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Free SSL Certificate</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Unlimited Bandwidth</li>
+                                <li><i class="bi bi-check-circle-fill"></i> WordPress Install</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Daily Backups</li>
+                                <li class="opacity-50"><i class="bi bi-x-circle"></i> Free Domain</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary w-100 mt-3">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card pricing-card text-center h-100">
+                        <div class="pricing-header">
+                            <h3 class="mb-3">Pro</h3>
+                            <div class="price mb-4">
+                                <span class="fs-1 fw-bold">$19.99</span>
+                                <span>/month</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul class="list-unstyled text-start">
+                                <li><i class="bi bi-check-circle-fill"></i> 20 Websites</li>
+                                <li><i class="bi bi-check-circle-fill"></i> 200 GB SSD Storage</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Free SSL Certificate</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Unlimited Bandwidth</li>
+                                <li><i class="bi bi-check-circle-fill"></i> WordPress Install</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Daily Backups</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Free Domain</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-primary w-100 mt-3">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card pricing-card text-center h-100">
+                        <div class="pricing-header">
+                            <h3 class="mb-3">Enterprise</h3>
+                            <div class="price mb-4">
+                                <span class="fs-1 fw-bold">$39.99</span>
+                                <span>/month</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul class="list-unstyled text-start">
+                                <li><i class="bi bi-check-circle-fill"></i> Unlimited Websites</li>
+                                <li><i class="bi bi-check-circle-fill"></i> 500 GB SSD Storage</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Free SSL Certificate</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Unlimited Bandwidth</li>
+                                <li><i class="bi bi-check-circle-fill"></i> WordPress Install</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Daily Backups</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Free Domain</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-primary w-100 mt-3">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="pricing" class="section bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose CloudHost Pro</h2>
+                <p class="text-muted mt-3">Experience the difference with our premium hosting features</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex">
+                        <div class="feature-icon me-3">
+                            <i class="bi bi-lightning"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-3">Lightning Fast Speed</h4>
+                            <p>Our SSD servers and global CDN deliver blazing-fast load times for your visitors.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex">
+                        <div class="feature-icon me-3">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-3">Advanced Security</h4>
+                            <p>Daily malware scans, DDoS protection, and WAF included with all plans.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex">
+                        <div class="feature-icon me-3">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-3">24/7 Expert Support</h4>
+                            <p>Our hosting specialists are always ready to assist you via chat, email, or phone.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex">
+                        <div class="feature-icon me-3">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-3">Daily Backups</h4>
+                            <p>Routine backups of your website and databases keep your data safe and restorable.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex">
+                        <div class="feature-icon me-3">
+                            <i class="bi bi-globe-americas"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-3">Global Data Centers</h4>
+                            <p>Servers located worldwide ensure optimal performance regardless of location.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex">
+                        <div class="feature-icon me-3">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-3">Developer Friendly</h4>
+                            <p>SSH access, Git integration, WP CLI, and staging environments for developers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=500&q=80" alt="Data Center" class="img-fluid rounded-3 about-img">
+                        <div class="position-absolute bottom-0 start-0 bg-white p-3 rounded-3 shadow ms-4 mb-4" style="transform: translateY(30px);">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="bi bi-award text-primary fs-1"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0">Industry Recognition</h4>
+                                    <p class="mb-0 text-muted">Top Hosting Provider 2023</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="section-title text-start mb-4">
+                        <h2>About Our Company</h2>
+                    </div>
+                    <h3 class="mb-4">Trusted by Thousands of Businesses Worldwide</h3>
+                    <p class="lead mb-4">CloudHost Pro was founded in 2010 with a mission to make enterprise-level hosting accessible to businesses of all sizes. Our team of certified hosting experts brings decades of combined experience to ensure your online success.</p>
+                    <p>With multiple data centers strategically located around the globe, we provide lightning-fast loading speeds and unparalleled reliability. Our commitment to security means your data is protected 24/7 with state-of-the-art measures.</p>
+                    <div class="mt-5">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="feature-icon bg-white me-3">
+                                <i class="bi bi-check-circle text-success"></i>
+                            </div>
+                            <h5 class="mb-0">99.9% Uptime Guarantee</h5>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="feature-icon bg-white me-3">
+                                <i class="bi bi-check-circle text-success"></i>
+                            </div>
+                            <h5 class="mb-0">24/7/365 Support</h5>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="feature-icon bg-white me-3">
+                                <i class="bi bi-check-circle text-success"></i>
+                            </div>
+                            <h5 class="mb-0">Money-Back Guarantee</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Clients Say</h2>
+                <p class="text-muted mt-3">Real reviews from satisfied customers</p>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" class="client-img" alt="Client">
+                            <div>
+                                <h5 class="mb-0">Sarah Johnson</h5>
+                                <p class="text-muted mb-0">Small Business Owner</p>
+                            </div>
+                        </div>
+                        <p>"CloudHost Pro helped me migrate my e-commerce site seamlessly. Their support team went above and beyond to ensure everything was perfect. My site loads faster than ever!"</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" class="client-img" alt="Client">
+                            <div>
+                                <h5 class="mb-0">Michael Chen</h5>
+                                <p class="text-muted mb-0">Web Developer</p>
+                            </div>
+                        </div>
+                        <p>"As a developer managing dozens of sites, reliability is crucial. CloudHost Pro has consistently delivered excellent uptime and performance with minimal maintenance needed."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p class="text-muted mt-3">Everything you need to know about our hosting services</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How quickly can you set up my hosting account?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>All hosting accounts are provisioned instantly after payment. You'll receive setup instructions within minutes, and most people get their sites running the same day.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can I upgrade my hosting plan later?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely! You can upgrade your hosting plan at any time with no downtime. Our system automatically adjusts your resources to accommodate increased site demands.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you offer website migration services?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we provide free migration services for all new accounts. Our experts will transfer your website from your old host to our servers at no additional charge.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What control panel do you use?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We use cPanel for Linux hosting plans and Plesk for Windows hosting. Both control panels come with dozens of tools to help you manage your website easily.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p class="text-muted mt-3">Get in touch with our support team</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Get In Touch</h4>
+                        <p class="mb-4">Have questions about our services? Our expert team is ready to help you find the perfect solution for your needs.</p>
+                        
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="feature-icon bg-white me-3">
+                                <i class="bi bi-telephone text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Phone</h5>
+                                <p class="mb-0 text-muted">+1 (800) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="feature-icon bg-white me-3">
+                                <i class="bi bi-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Email</h5>
+                                <p class="mb-0 text-muted">support@cloudhostpro.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="feature-icon bg-white me-3">
+                                <i class="bi bi-geo-alt text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Office</h5>
+                                <p class="mb-0 text-muted">123 Tech Street, San Francisco, CA 94103</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card p-4">
+                        <form class="contact-form">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="mb-4">Ready to Launch Your Website?</h2>
+                    <p class="lead mb-5">Join thousands of satisfied customers with our premium hosting services and expert support.</p>
+                    <a href="#pricing" class="btn btn-light btn-lg">Get Started Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h4 class="footer-heading">CloudHost Pro</h4>
+                    <p>Providing premium web hosting solutions since 2010. Reliable, fast, and secure hosting for individuals and businesses of all sizes.</p>
+                    <div class="mt-4">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h5 class="footer-heading">Hosting</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Shared Hosting</a></li>
+                        <li><a href="#" class="footer-link">WordPress Hosting</a></li>
+                        <li><a href="#" class="footer-link">VPS Hosting</a></li>
+                        <li><a href="#" class="footer-link">Dedicated Servers</a></li>
+                        <li><a href="#" class="footer-link">Reseller Hosting</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h5 class="footer-heading">Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">About Us</a></li>
+                        <li><a href="#" class="footer-link">Data Centers</a></li>
+                        <li><a href="#" class="footer-link">Affiliate Program</a></li>
+                        <li><a href="#" class="footer-link">Careers</a></li>
+                        <li><a href="#" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="footer-heading">Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-telephone me-3 mt-1"></i>
+                            <div>+1 (800) 123-4567</div>
+                        </li>
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-envelope me-3 mt-1"></i>
+                            <div>support@cloudhostpro.com</div>
+                        </li>
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-geo-alt me-3 mt-1"></i>
+                            <div>123 Tech Street, San Francisco, CA 94103</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CloudHost Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Show/hide scroll to top button
+            const scrollTopBtn = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        
+        // FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isOpen = answer.classList.contains('show');
+                
+                // Close all other answers
+                document.querySelectorAll('.faq-answer').forEach(ans => {
+                    ans.classList.remove('show');
+                });
+                
+                // Open clicked answer if it wasn't open
+                if (!isOpen) {
+                    answer.classList.add('show');
+                }
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                // Only apply to nav links and scroll to top button
+                if (this.getAttribute('href') !== '#' && !this.classList.contains('btn')) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Update active nav link
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                }
+            });
+        });
+        
+        // Set active nav link based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 100)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Scroll to top functionality
+        document.getElementById('scrollTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Mobile menu close on click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    document.querySelector('.navbar-toggler').click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
